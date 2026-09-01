@@ -1,78 +1,159 @@
-# React + TypeScript + Vite
+# Customer Operations Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React application used throughout the **Professional React: Architecture, Testing & Performance** course.
 
-Currently, two official plugins are available:
+The application represents a customer operations dashboard where users can view customers, manage customer information and monitor transactions.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The codebase starts as a working React application and is progressively improved throughout the course as we explore professional development practices.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## About the Project
 
-## Expanding the ESLint configuration
+This project is intentionally designed to grow throughout the course.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Rather than building a new application for every topic, we will continuously revisit the same codebase and improve it as new requirements and engineering challenges are introduced.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Throughout the course we will explore:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Application architecture
+- Project structure
+- Component design
+- TypeScript
+- State and data management
+- Testing
+- End-to-end testing
+- Debugging
+- React performance
+- Refactoring
+- Production practices
+- Engineering trade-offs
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## Application Features
+
+The current application includes:
+
+- Dashboard overview
+- Customer listing
+- Customer search
+- Customer details
+- Customer editing
+- Transaction listing
+- Transaction search
+- Transaction status filtering
+- API-driven data
+- Loading states
+- Error handling
+- Redux state management
+
+---
+
+## Technology Stack
+
+- React
+- TypeScript
+- Vite
+- React Router
+- Redux Toolkit
+- React Redux
+- ESLint
+- DummyJSON API
+
+Testing and additional tooling will be introduced throughout the course.
+
+---
+
+## Project Structure
+
+```text
+src/
+├── api/
+│   ├── customers.ts
+│   └── transactions.ts
+│
+├── components/
+│   ├── CustomerForm/
+│   ├── CustomerTable/
+│   ├── ErrorMessage/
+│   ├── Loading/
+│   ├── Navigation/
+│   └── StatCard/
+│
+├── pages/
+│   ├── Dashboard/
+│   ├── Customers/
+│   ├── CustomerDetails/
+│   └── Transactions/
+│
+├── store/
+│   ├── store.ts
+│   └── transactionFilterSlice.ts
+│
+├── types/
+│   ├── customer.ts
+│   └── transaction.ts
+│
+├── App.tsx
+├── main.tsx
+└── styles.css
 
 ```
+---
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Getting Started
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Before running the project, make sure you have:
 
-```
+- Node.js installed
+- npm installed
+- Git installed
+- A code editor such as VS Code
 
-# professionalReact
-A production focused React application demonstrating architecture, TypeScript, testing, performance and professional engineering practices.
+You can verify your installation with:
+
+- node --version
+- npm --version
+- git --version
+- Clone the repository
+- git clone https://github.com/LameesAjouhaar/professionalReact.git
+
+Navigate into the project:
+
+cd customer-operations-dashboard
+Install dependencies
+npm install
+Start the development server
+npm run dev
+
+Vite will provide a local URL, typically:
+
+http://localhost:5173
+
+Open the URL in your browser.
+
+Verify the project
+
+Once the application is running, you should be able to:
+
+Open the Dashboard
+View customers
+Search customers
+View customer details
+Edit a customer
+View transactions
+Search transactions
+Filter transactions by status
+Run the checks
+
+Before making changes to the project, it's useful to verify that the baseline is working:
+
+npm run lint
+
+and:
+
+npm run build
+
+Both should complete successfully.
